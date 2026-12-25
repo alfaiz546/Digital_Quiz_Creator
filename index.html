@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Quiz Creator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Digital Quiz Creator</h1>
+    <button onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<div class="container">
+
+    <h2>Teacher Dashboard</h2>
+
+    <div class="stats">
+        <div class="card">
+            <h3>Total Quizzes</h3>
+            <p id="totalQuizzes">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Questions</h3>
+            <p id="totalQuestions">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Polls</h3>
+            <p id="totalPolls">0</p>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="showTab('quizzes', this)">My Quizzes</button>
+        <button onclick="showTab('create', this)">Create Quiz</button>
+        <button onclick="showTab('polls', this)">Classroom Polls</button>
+    </div>
+
+    <section id="quizzes" class="panel">
+        <h2>My Quizzes</h2>
+        <div id="quizList"></div>
+    </section>
+
+    <section id="create" class="panel hidden">
+        <h2 id="formHeading">Create New Quiz</h2>
+
+        <label>Quiz Title</label>
+        <input id="quizTitle" placeholder="Enter quiz title">
+
+        <label>Time Limit (minutes, 0 = no limit)</label>
+        <input id="quizTime" type="number" min="0" value="10">
+
+        <div id="questionArea"></div>
+
+        <button onclick="addQuestion()">+ Add Question</button>
+        <button onclick="saveQuiz()">Save Quiz</button>
+        <button class="secondary" onclick="resetForm()">Clear Form</button>
+    </section>
+
+    <section id="polls" class="panel hidden">
+        <h2>Classroom Polls</h2>
+
+        <label>Poll Question</label>
+        <input id="pollQuestion" placeholder="Enter your poll question">
+
+        <label>Option 1</label>
+        <input id="pollOption1" placeholder="First option">
+
+        <label>Option 2</label>
+        <input id="pollOption2" placeholder="Second option">
+
+        <label>Option 3 (optional)</label>
+        <input id="pollOption3" placeholder="Third option">
+
+        <button onclick="createPoll()">Create Poll</button>
+
+        <hr style="margin:20px 0; border:0; border-top:1px solid #ddd">
+
+        <h2>Available Polls</h2>
+        <div id="pollList"></div>
+    </section>
+
+    <section id="preview" class="panel hidden">
+        <h2 id="previewTitle">Quiz Preview</h2>
+        <p id="timerText"></p>
+        <div id="quizQuestions"></div>
+        <button id="submitQuiz" onclick="submitQuiz()">Submit Answers</button>
+        <div id="quizResult"></div>
+    </section>
+
+</div>
+
+<footer>
+    Digital Quiz Creator | Frontend Project
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
